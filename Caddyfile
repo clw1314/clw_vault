@@ -34,26 +34,26 @@
 		include http.log.access.origin_access
 	}
 
-	security {
-		authorization policy openlist_policy {
-			set auth url https://auth.clw259.com/
-			crypto key verify {env.JWT_SHARED_KEY}
+	# security {
+	# 	authorization policy openlist_policy {
+	# 		set auth url https://auth.clw259.com/
+	# 		crypto key verify {env.JWT_SHARED_KEY}
 
-			allow roles authp/admin
+	# 		allow roles authp/admin
 
-			acl rule {
-				comment allow admin
-				match role authp/admin
-				allow stop log info
-			}
+	# 		acl rule {
+	# 			comment allow admin
+	# 			match role authp/admin
+	# 			allow stop log info
+	# 		}
 
-			acl rule {
-				comment default deny
-				match any
-				deny log warn
-			}
-		}
-	}
+	# 		acl rule {
+	# 			comment default deny
+	# 			match any
+	# 			deny log warn
+	# 		}
+	# 	}
+	# }
 
 	servers {
 		trusted_proxies cloudflare {
